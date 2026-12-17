@@ -2,9 +2,9 @@ import "./globals.css";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "SSR Review | Readiness workspace",
+  title: "SSR Readiness | Self-study report workspace",
   description:
-    "Review your Self Study Report before submission. Identify criterion gaps, verify evidence, and plan your next steps.",
+    "Prepare your Self Study Report with clearer section coverage, evidence checks, and practical next steps.",
 };
 
 export default function RootLayout({

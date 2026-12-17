@@ -1,9 +1,31 @@
+# Web framework
 fastapi==0.115.12
 uvicorn[standard]==0.34.0
 python-multipart==0.0.20
+
+# Document parsing
 PyMuPDF==1.25.3
 python-docx==1.1.2
+
+# PDF report generation
 reportlab==4.2.5
-pydantic==2.10.6
+
+# Validation — pydantic-core needs a wheel for the running Python version;
+# relax the pin so pip can select a compatible release (2.11+ keeps the same API).
+pydantic>=2.11
+email-validator==2.2.0
+
+# Auth
+pwdlib[argon2]==0.2.1
+
+# Database
+SQLAlchemy==2.0.38
+psycopg[binary]>=3.2
+alembic==1.14.1
+
+# Rate limiting
+slowapi==0.1.9
+
+# Testing
 pytest==8.3.4
 httpx==0.28.1

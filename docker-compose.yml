@@ -5,12 +5,15 @@ services:
       - "8000:8000"
     environment:
       MAX_UPLOAD_MB: 20
+      DATABASE_URL: postgresql+psycopg://ssr:ssr@db:5432/ssr
+      FRONTEND_ORIGINS: "${FRONTEND_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}"
+      AUTH_COOKIE_SECURE: "${AUTH_COOKIE_SECURE:-false}"
+      AUTH_COOKIE_SAMESITE: "${AUTH_COOKIE_SAMESITE:-lax}"
     volumes:
       - ./backend:/app
-  redis:
-    image: redis:7-alpine
-    ports:
-      - "6379:6379"
+    depends_on:
+      db:
+        condition: service_healthy
   db:
     image: postgres:16-alpine
     environment:
@@ -21,5 +24,10 @@ services:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ssr -d ssr"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 volumes:
   pgdata:
